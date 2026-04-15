@@ -1,0 +1,336 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    body.dark .feature,
+    body.dark .course-card,
+    body.dark .price-card,
+    body.dark div[style*="background: white"],
+    body.dark div[style*="background: white;"] {
+        background: #1e1e2e !important;
+        color: #e2e2e8 !important;
+        border-color: #2a2a44 !important;
+    }
+
+    body.dark div[style*="background: #f8f9fa"],
+    body.dark div[style*="background: #f8f9fa;"] {
+        background: #0a0a1a !important;
+    }
+
+    body.dark input,
+    body.dark select,
+    body.dark textarea {
+        background: #2a2a44 !important;
+        color: #e2e2e8 !important;
+        border-color: #3a3a5a !important;
+    }
+
+    body.dark .btn {
+        background: #3b82f6 !important;
+    }
+
+    body.dark .btn:hover {
+        background: #2563eb !important;
+    }
+
+    body.dark h1, body.dark h2, body.dark h3, body.dark p, body.dark span, body.dark li {
+        color: inherit !important;
+    }
+
+    body.dark .section-title {
+        color: #e2e2e8 !important;
+    }
+
+    body.dark div[style*="color: #666"],
+    body.dark div[style*="color: #64748b"] {
+        color: #a0a0b0 !important;
+    }
+
+    body.dark .price-amount {
+        color: #60a5fa !important;
+    }
+
+    body.dark input::placeholder,
+    body.dark textarea::placeholder {
+        color: #888 !important;
+    }
+</style>
+
+<div style="position: relative; min-height: 500px; background: #1a1a2e;">
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+        <img src="{% static 'main/images/hero.jpg' %}" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.7;">
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5);"></div>
+    </div>
+    <div class="container" style="position: relative; height: 500px; display: flex; flex-direction: column; justify-content: center; text-align: center; color: white;">
+        <span style="background: #2563eb; padding: 8px 25px; border-radius: 30px; width: fit-content; margin: 0 auto 20px;">Образовательный центр</span>
+        <h1 style="font-size: 48px; margin-bottom: 15px;">Иностранные языки<br>и точные науки</h1>
+        <p style="font-size: 18px; margin-bottom: 30px;">Английский • Китайский • Математика • Физика • ОГЭ и ЕГЭ</p>
+<div style="display: flex; justify-content: center;">
+    <a href="{% url 'courses' %}" class="btn" style="background: #2563eb; color: white; padding: 12px 24px; width: fit-content; min-width: auto; display: inline-block;">Выбрать курс</a>
+</div>
+    </div>
+</div>
+
+<div style="padding: 30px 0;">
+    <div class="container">
+        <div style="display: flex; gap: 25px; overflow-x: auto; padding-bottom: 10px;">
+            {% for story in stories %}
+            <div style="text-align: center; cursor: pointer; min-width: 85px;" onclick="openStory({{ story.id }})">
+                <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(45deg, #f59e0b, #ef4444); margin: 0 auto 8px; padding: 3px;">
+                    <div style="width: 74px; height: 74px; border-radius: 50%; background: white; overflow: hidden;">
+                        {% if story.photos.first %}
+                        <img src="{{ story.photos.first.image.url }}" style="width: 100%; height: 100%; object-fit: cover;">
+                        {% else %}
+                        <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 35px;">📷</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div style="font-size: 13px; color: #64748b;">{{ story.title|truncatechars:10 }}</div>
+            </div>
+            {% empty %}
+            <p style="text-align: center;">Нет историй. Добавьте в админке!</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div id="storyWindow" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: black; z-index: 2000;">
+    <div style="max-width: 400px; width: 90%; height: 600px; margin: 50px auto; background: black; border-radius: 20px; position: relative;">
+        <div onclick="closeStory()" style="position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.6); color: white; width: 35px; height: 35px; border-radius: 50%; text-align: center; line-height: 35px; font-size: 20px; cursor: pointer; z-index: 10;">✕</div>
+        <div id="progressBars" style="position: absolute; top: 12px; left: 0; right: 0; display: flex; gap: 6px; padding: 0 15px; z-index: 10;"></div>
+        <img id="storyImg" src="" style="width: 100%; height: 100%; object-fit: cover;">
+        <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 60px 20px 30px; background: linear-gradient(to top, black, transparent); color: white;">
+            <div id="storyDate" style="font-size: 12px; opacity: 0.8;"></div>
+            <div id="storyTitle" style="font-size: 22px; font-weight: bold; margin: 8px 0;"></div>
+            <div id="storyDesc" style="font-size: 14px; opacity: 0.9;"></div>
+        </div>
+        <div onclick="prevPhoto()" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; width: 40px; height: 40px; border-radius: 50%; text-align: center; line-height: 40px; font-size: 25px; cursor: pointer;">‹</div>
+        <div onclick="nextPhoto()" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; width: 40px; height: 40px; border-radius: 50%; text-align: center; line-height: 40px; font-size: 25px; cursor: pointer;">›</div>
+    </div>
+</div>
+
+<div style="padding: 70px 0; background: #f8f9fa;">
+    <div class="container">
+        <h2 class="section-title">Наши направления</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px;">
+            <div style="background: white; border-radius: 15px; overflow: hidden;">
+                <div style="padding: 25px;">
+                    <div style="color: #2563eb; font-size: 14px; margin-bottom: 10px;">АНГЛИЙСКИЙ ЯЗЫК</div>
+                    <h3 style="margin-bottom: 15px;">Английский для школьников</h3>
+                    <p>2-11 классы</p>
+                    <div style="margin-top: 20px; display: flex; justify-content: space-between;">
+                        <span>от 4 500 ₽/мес</span>
+                        <a href="{% url 'courses' %}" class="btn-small">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+            <div style="background: white; border-radius: 15px; overflow: hidden;">
+                <div style="padding: 25px;">
+                    <div style="color: #2563eb; font-size: 14px; margin-bottom: 10px;">КИТАЙСКИЙ ЯЗЫК</div>
+                    <h3 style="margin-bottom: 15px;">Китайский для школьников</h3>
+                    <p>2-11 классы</p>
+                    <div style="margin-top: 20px; display: flex; justify-content: space-between;">
+                        <span>от 4 900 ₽/мес</span>
+                        <a href="{% url 'courses' %}" class="btn-small">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+            <div style="background: white; border-radius: 15px; overflow: hidden;">
+                <div style="padding: 25px;">
+                    <div style="color: #2563eb; font-size: 14px; margin-bottom: 10px;">ТОЧНЫЕ НАУКИ</div>
+                    <h3 style="margin-bottom: 15px;">Математика и физика</h3>
+                    <p>5-8 классы</p>
+                    <div style="margin-top: 20px; display: flex; justify-content: space-between;">
+                        <span>4 900 ₽/мес</span>
+                        <a href="{% url 'courses' %}" class="btn-small">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+            <div style="background: white; border-radius: 15px; overflow: hidden;">
+                <div style="padding: 25px;">
+                    <div style="color: #2563eb; font-size: 14px; margin-bottom: 10px;">ПОДГОТОВКА К ЭКЗАМЕНАМ</div>
+                    <h3 style="margin-bottom: 15px;">ОГЭ и ЕГЭ</h3>
+                    <p>9-11 классы</p>
+                    <div style="margin-top: 20px; display: flex; justify-content: space-between;">
+                        <span>от 5 600 ₽/мес</span>
+                        <a href="{% url 'courses' %}" class="btn-small">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="{% url 'courses' %}" class="btn">Все программы</a>
+        </div>
+    </div>
+</div>
+
+<div style="padding: 70px 0;">
+    <div class="container">
+        <h2 class="section-title">Результаты наших учеников</h2>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center;">
+            <div><h3 style="font-size: 40px; color: #2563eb;">95%</h3><p>повышают оценки</p></div>
+            <div><h3 style="font-size: 40px; color: #2563eb;">85+</h3><p>баллов ЕГЭ</p></div>
+            <div><h3 style="font-size: 40px; color: #2563eb;">5000+</h3><p>выпускников</p></div>
+            <div><h3 style="font-size: 40px; color: #2563eb;">8</h3><p>человек в группе</p></div>
+        </div>
+    </div>
+</div>
+
+<div style="padding: 70px 0; background: #f8f9fa;">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px;">
+
+            <div style="background: white; padding: 35px; border-radius: 20px;">
+                <h2 style="margin-bottom: 15px; font-size: 24px;">Запись на пробный урок</h2>
+                <p style="margin-bottom: 25px; color: #666;">Первое занятие — бесплатно</p>
+                <form method="post" action="{% url 'enroll' %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Ваше имя" required class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" name="phone" placeholder="Телефон" required class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Email" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <select name="course" required class="form-select">
+                            <option value="">Выберите направление</option>
+                            <option>Английский язык</option>
+                            <option>Китайский язык</option>
+                            <option>Математика</option>
+                            <option>Физика</option>
+                            <option>Подготовка к ОГЭ/ЕГЭ</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" style="width:100%;">Отправить заявку</button>
+                </form>
+            </div>
+
+            <div style="background: white; padding: 35px; border-radius: 20px; text-align: center;">
+                <h2 style="margin-bottom: 10px; font-size: 24px;">Пробное занятие</h2>
+                <div style="font-size: 48px; font-weight: bold; color: #2563eb; margin: 20px 0;">Бесплатно</div>
+                <ul style="list-style: none; margin-bottom: 30px; padding: 0;">
+                    <li style="margin-bottom: 10px;">✓ Знакомство с центром</li>
+                    <li style="margin-bottom: 10px;">✓ Тестирование уровня знаний</li>
+                    <li style="margin-bottom: 10px;">✓ Консультация с преподавателем</li>
+                    <li style="margin-bottom: 10px;">✓ Пробный урок 45 минут</li>
+                </ul>
+                <form method="post" action="{% url 'enroll' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="course" value="Пробное занятие">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Ваше имя" required class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" name="phone" placeholder="Телефон" required class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Email" class="form-input">
+                    </div>
+                    <button type="submit" class="btn" style="width:100%;">Записаться</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let storiesFromDB = {{ stories_data|safe }};
+
+let nowStory = null;
+let nowPhoto = 0;
+let timer = null;
+let totalPhotos = 0;
+
+function openStory(id) {
+    let story = storiesFromDB.find(s => s.id === id);
+    if(!story) return;
+
+    nowStory = story;
+    nowPhoto = 0;
+    totalPhotos = story.photos.length;
+
+    document.getElementById('storyDate').innerHTML = story.date;
+    document.getElementById('storyTitle').innerHTML = story.title;
+    document.getElementById('storyDesc').innerHTML = story.description;
+
+    let barsHtml = '';
+    for(let i = 0; i < totalPhotos; i++) {
+        barsHtml += '<div class="progress-bar" style="flex:1; height:3px; background:rgba(255,255,255,0.4); border-radius:3px; overflow:hidden;"><div class="progress-fill" style="width:0%; height:100%; background:white;"></div></div>';
+    }
+    document.getElementById('progressBars').innerHTML = barsHtml;
+
+    showPhoto(0);
+    document.getElementById('storyWindow').style.display = 'block';
+    startTimer();
+}
+
+function showPhoto(index) {
+    if(index >= totalPhotos) {
+        closeStory();
+        return;
+    }
+    nowPhoto = index;
+    document.getElementById('storyImg').src = nowStory.photos[index];
+
+    let fills = document.querySelectorAll('.progress-fill');
+    for(let i = 0; i < totalPhotos; i++) {
+        if(i < index) {
+            fills[i].style.width = '100%';
+        } else if(i === index) {
+            fills[i].style.width = '0%';
+        } else {
+            fills[i].style.width = '0%';
+        }
+    }
+}
+
+function nextPhoto() {
+    if(nowPhoto + 1 < totalPhotos) {
+        showPhoto(nowPhoto + 1);
+        stopTimer();
+        startTimer();
+    } else {
+        closeStory();
+    }
+}
+
+function prevPhoto() {
+    if(nowPhoto > 0) {
+        showPhoto(nowPhoto - 1);
+        stopTimer();
+        startTimer();
+    }
+}
+
+function startTimer() {
+    let width = 0;
+    let fills = document.querySelectorAll('.progress-fill');
+    if(!fills[nowPhoto]) return;
+
+    timer = setInterval(() => {
+        width += 2;
+        if(fills[nowPhoto]) {
+            fills[nowPhoto].style.width = width + '%';
+        }
+        if(width >= 100) {
+            stopTimer();
+            nextPhoto();
+        }
+    }, 70);
+}
+
+function stopTimer() {
+    if(timer) clearInterval(timer);
+}
+
+function closeStory() {
+    stopTimer();
+    document.getElementById('storyWindow').style.display = 'none';
+    nowStory = null;
+}
+</script>
+{% endblock %}

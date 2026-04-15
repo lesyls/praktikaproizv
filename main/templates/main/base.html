@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Академгородок | {% block title %}Образовательный центр{% endblock %}</title>
+    {% load static %}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            color: #1a1a2e;
+            line-height: 1.5;
+        }
+
+        body.dark {
+            background: #0a0a1a;
+            color: #e2e2e8;
+        }
+
+        body.dark .card,
+        body.dark .course-card,
+        body.dark .feature,
+        body.dark .contact-card,
+        body.dark .price-card,
+        body.dark .teacher-card,
+        body.dark .faq-item,
+        body.dark .review-card,
+        body.dark .story-card {
+            background: #14142b;
+            border-color: #2a2a44;
+        }
+
+        body.dark header {
+            background: #0a0a1a;
+            border-color: #2a2a44;
+        }
+
+        body.dark .hero {
+            background: linear-gradient(135deg, #0a0a1a 0%, #14142b 100%);
+        }
+
+        body.dark input, body.dark textarea, body.dark select {
+            background: #14142b;
+            border-color: #2a2a44;
+            color: #e2e2e8;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .theme-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #1a1a2e;
+            color: white;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.2s;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.02);
+            background: #2d2d4a;
+        }
+
+        body.dark .theme-btn {
+            background: #e2e2e8;
+            color: #1a1a2e;
+        }
+
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e2e8;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo a {
+            text-decoration: none;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        body.dark .logo a {
+            color: #ffffff;
+        }
+
+        .logo-accent {
+            color: #2563eb;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4a4a6a;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 32px;
+            opacity: 0.85;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #2563eb;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            color: #1a1a2e;
+        }
+
+        body.dark .btn-outline {
+            border-color: #334155;
+            color: #e2e2e8;
+        }
+
+        .btn-outline:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+            background: transparent;
+        }
+
+        .btn-small {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #f1f5f9;
+            color: #1a1a2e;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        body.dark .btn-small {
+            background: #2a2a44;
+            color: #e2e2e8;
+        }
+
+        .btn-small:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 56px;
+            font-size: 18px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        body.dark .section-subtitle {
+            color: #94a3b8;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+        }
+
+        .course-card, .feature, .contact-card, .price-card, .teacher-card, .review-card, .story-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            transition: all 0.2s;
+        }
+
+        .course-card:hover, .feature:hover, .teacher-card:hover, .story-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+        }
+
+        .course-card {
+            overflow: hidden;
+        }
+
+        .course-header {
+            padding: 24px 24px 0 24px;
+        }
+
+        .course-level {
+            font-size: 12px;
+            color: #2563eb;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .course-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .course-description {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .course-details {
+            padding: 20px 24px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.dark .course-details {
+            background: #1e1e3a;
+            border-color: #2a2a44;
+        }
+
+        .course-price {
+            font-weight: 700;
+            font-size: 20px;
+            color: #2563eb;
+        }
+
+        .feature {
+            padding: 32px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .feature h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .feature p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .teacher-card {
+            padding: 32px;
+            text-align: center;
+        }
+
+        .teacher-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+            background: #e2e8f0;
+        }
+
+        body.dark .teacher-photo {
+            background: #2a2a44;
+        }
+
+        .teacher-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .teacher-position {
+            color: #2563eb;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .teacher-bio {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .price-card {
+            padding: 32px;
+            text-align: center;
+        }
+
+        .price-card h3 {
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .price-amount {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2563eb;
+            margin: 20px 0;
+        }
+
+        .price-features {
+            list-style: none;
+            margin: 20px 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .price-features li {
+            margin-bottom: 8px;
+        }
+
+        .review-card {
+            padding: 28px;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 16px;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        body.dark .review-text {
+            color: #cbd5e1;
+        }
+
+        .review-author {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        body.dark .review-author {
+            color: #e2e2e8;
+        }
+
+        .story-card {
+            overflow: hidden;
+        }
+
+        .story-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #e2e8f0;
+        }
+
+        .story-content {
+            padding: 24px;
+        }
+
+        .story-date {
+            font-size: 12px;
+            color: #2563eb;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .story-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .story-excerpt {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .faq-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .faq-question {
+            padding: 20px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .faq-answer {
+            padding: 0 20px 20px 20px;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            display: none;
+        }
+
+        .faq-answer.show {
+            display: block;
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+            margin-bottom: 56px;
+        }
+
+        .contact-card {
+            padding: 32px;
+            text-align: center;
+        }
+
+        .contact-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .contact-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .contact-card p {
+            color: #64748b;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 15px;
+            transition: all 0.2s;
+            background: #ffffff;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+
+        .map {
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        footer {
+            background: #1a1a2e;
+            color: #94a3b8;
+            padding: 56px 0 24px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 48px;
+            margin-bottom: 32px;
+        }
+
+        .footer-section h3 {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-section p {
+            margin-bottom: 8px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid #2a2a44;
+            font-size: 13px;
+        }
+
+        .bg-light {
+            background: #f8fafc;
+        }
+
+        body.dark .bg-light {
+            background: #0a0a1a;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            section {
+                padding: 56px 0;
+            }
+
+            .teacher-photo {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        /* ========== АДАПТИВ ДЛЯ ТЕЛЕФОНОВ ========== */
+
+/* Планшеты (768px - 1024px) */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 20px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+    .grid-2 {
+        gap: 30px;
+    }
+}
+
+/* Телефоны (до 768px) */
+@media (max-width: 768px) {
+    /* Шапка */
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 12px 0;
+    }
+
+    .logo a {
+        font-size: 22px;
+        justify-content: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    /* Герой секция */
+    .hero {
+        padding: 50px 0;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+
+    .hero-badge {
+        font-size: 12px;
+        padding: 4px 12px;
+    }
+
+    /* Кнопки */
+    .btn {
+        padding: 10px 24px;
+        font-size: 14px;
+    }
+
+    .btn-small {
+        padding: 6px 14px;
+        font-size: 12px;
+    }
+
+    /* Секции */
+    section {
+        padding: 50px 0;
+    }
+
+    .section-title {
+        font-size: 26px;
+        margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+        font-size: 15px;
+        margin-bottom: 35px;
+    }
+
+    /* Сетки */
+    .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* Карточки курсов */
+    .course-header {
+        padding: 20px 20px 0 20px;
+    }
+
+    .course-title {
+        font-size: 20px;
+    }
+
+    .course-description {
+        font-size: 13px;
+    }
+
+    .course-details {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .course-price {
+        font-size: 18px;
+    }
+
+    /* Карточки преподавателей */
+    .teacher-card {
+        padding: 25px;
+    }
+
+    .teacher-photo, .teacher-card div[style*="width: 150px"] {
+        width: 120px !important;
+        height: 120px !important;
+        font-size: 36px !important;
+    }
+
+    .teacher-name {
+        font-size: 18px;
+    }
+
+    .teacher-position {
+        font-size: 13px;
+    }
+
+    .teacher-bio {
+        font-size: 13px;
+    }
+
+    /* Карточки отзывов */
+    .review-card {
+        padding: 20px;
+    }
+
+    .review-text {
+        font-size: 14px;
+    }
+
+    /* Ценовые карточки */
+    .price-card {
+        padding: 25px;
+    }
+
+    .price-amount {
+        font-size: 32px;
+    }
+
+    .price-card h3 {
+        font-size: 20px;
+    }
+
+    .price-features li {
+        font-size: 13px;
+    }
+
+    /* Преимущества */
+    .feature {
+        padding: 25px;
+    }
+
+    .feature-icon {
+        font-size: 36px;
+    }
+
+    .feature h3 {
+        font-size: 18px;
+    }
+
+    .feature p {
+        font-size: 13px;
+    }
+
+    /* Контакты */
+    .contacts-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-bottom: 35px;
+    }
+
+    .contact-card {
+        padding: 20px;
+    }
+
+    .contact-icon {
+        font-size: 28px;
+    }
+
+    .contact-card h3 {
+        font-size: 16px;
+    }
+
+    /* Формы */
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+
+    .modal-content {
+        padding: 25px;
+        margin: 50px auto;
+        width: 95%;
+    }
+
+    /* Карта */
+    .map iframe {
+        height: 250px;
+    }
+
+    footer {
+        padding: 40px 0 20px;
+        margin-top: 50px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .footer-section h3 {
+        font-size: 15px;
+    }
+
+    .footer-section p {
+        font-size: 12px;
+    }
+
+    .footer-bottom {
+        font-size: 11px;
+    }
+
+    div[style*="display: flex; gap: 25px; overflow-x: auto"] {
+        gap: 15px !important;
+    }
+
+    div[style*="min-width: 85px"] {
+        min-width: 70px !important;
+    }
+
+    div[style*="width: 80px; height: 80px"] {
+        width: 70px !important;
+        height: 70px !important;
+    }
+
+    div[style*="width: 74px; height: 74px"] {
+        width: 64px !important;
+        height: 64px !important;
+    }
+
+    div[style*="width: 70px; height: 70px"] {
+        width: 60px !important;
+        height: 60px !important;
+        font-size: 28px !important;
+    }
+
+    .story-container {
+        width: 95% !important;
+        height: 500px !important;
+    }
+
+    .story-title {
+        font-size: 20px !important;
+    }
+
+    .story-text {
+        font-size: 13px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .section-title {
+        font-size: 22px;
+    }
+
+    .section-subtitle {
+        font-size: 13px;
+    }
+
+    .btn {
+        padding: 8px 20px;
+        font-size: 13px;
+    }
+
+    .course-title {
+        font-size: 18px;
+    }
+
+    .price-amount {
+        font-size: 28px;
+    }
+
+    .teacher-photo, .teacher-card div[style*="width: 150px"] {
+        width: 100px !important;
+        height: 100px !important;
+        font-size: 30px !important;
+    }
+
+    .grid-2, .grid-3, .grid-4 {
+        gap: 15px;
+    }
+
+    section {
+        padding: 40px 0;
+    }
+
+    .footer-content {
+        gap: 20px;
+    }
+
+    /* Истории */
+    div[style*="min-width: 85px"] {
+        min-width: 60px !important;
+    }
+
+    div[style*="width: 80px; height: 80px"] {
+        width: 60px !important;
+        height: 60px !important;
+    }
+
+    div[style*="width: 74px; height: 74px"] {
+        width: 54px !important;
+        height: 54px !important;
+    }
+
+    div[style*="width: 70px; height: 70px"] {
+        width: 50px !important;
+        height: 50px !important;
+        font-size: 24px !important;
+    }
+
+    .story-date {
+        font-size: 11px !important;
+    }
+}
+
+.form-input,
+.form-select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    transition: all 0.2s;
+    background: #ffffff;
+}
+
+.form-input:focus,
+.form-select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+
+body.dark .form-input,
+body.dark .form-select {
+    background: #14142b;
+    border-color: #2a2a44;
+    color: #e2e2e8;
+}
+
+@media (max-width: 768px) {
+    .form-input,
+    .form-select {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+
+    div[style*="display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px"] {
+        grid-template-columns: 1fr !important;
+        gap: 30px !important;
+    }
+
+    div[style*="background: white; padding: 35px; border-radius: 20px"] {
+        padding: 25px !important;
+    }
+
+
+    div[style*="background: white; padding: 35px; border-radius: 20px"] h2 {
+        font-size: 20px !important;
+    }
+
+    div[style*="font-size: 48px; font-weight: bold; color: #2563eb"] {
+        font-size: 36px !important;
+    }
+}
+    </style>
+</head>
+<body>
+    <button class="theme-btn" id="themeToggle">🌙</button>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="{% url 'index' %}">
+                        <span>Академ</span><span class="logo-accent">городок</span>
+                    </a>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="{% url 'index' %}">Главная</a></li>
+                        <li><a href="{% url 'courses' %}">Курсы</a></li>
+                        <li><a href="{% url 'teachers' %}">Преподаватели</a></li>
+                        <li><a href="{% url 'reviews' %}">Отзывы</a></li>
+                        <li><a href="{% url 'contacts' %}">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Академгородок</h3>
+                    <p>Образовательный центр в Чите</p>
+                    <p>Иностранные языки • Математика • Физика</p>
+                    <p>Подготовка к ОГЭ и ЕГЭ</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>г. Чита, ул. Виля Липатова, 22, оф. 4</p>
+                    <p>+7 (924) 276-78-02</p>
+                    <p>+7 (914) 363-89-18</p>
+                    <p>i@academytown.ru</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Режим работы</h3>
+                    <p>Пн-Пт: 9:00 - 20:00</p>
+                    <p>Сб: 10:00 - 16:00</p>
+                    <p>Вс: выходной</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2023 Академгородок. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark');
+            themeToggle.textContent = '☀️';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+
+            if (document.body.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggle.textContent = '☀️';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggle.textContent = '🌙';
+            }
+        });
+    </script>
+</body>
+</html>

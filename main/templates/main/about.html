@@ -1,0 +1,35 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<section class="hero" style="padding: 50px 0;">
+    <div class="container">
+        <h1>О нас</h1>
+        <p>История и достижения центра</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 class="section-title">Кто мы</h2>
+            <p style="margin-bottom: 30px; line-height: 1.7;">Образовательный центр "Академгородок" работает в Чите с 2010 года. За это время мы обучили более 5000 студентов.</p>
+
+            <h2 class="section-title">Наша миссия</h2>
+            <p style="margin-bottom: 30px; line-height: 1.7;">Сделать качественное образование доступным для каждого жителя Забайкалья.</p>
+
+            <h2 class="section-title">Преподаватели</h2>
+            <div class="features-grid">
+                {% for teacher in teachers %}
+                <div class="feature">
+                    <h3>{{ teacher.name }}</h3>
+                    <p style="color: #3b82f6;">{{ teacher.position }}</p>
+                    <p>{{ teacher.bio|truncatewords:15 }}</p>
+                </div>
+                {% empty %}
+                <p>Скоро добавим</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

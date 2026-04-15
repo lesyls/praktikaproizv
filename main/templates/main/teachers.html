@@ -1,0 +1,48 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero" style="padding: 60px 0;">
+    <div class="container">
+        <h1>Преподаватели</h1>
+        <p>Друзья и наставники наших учеников</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="grid-3">
+            {% for teacher in teachers %}
+            <div class="teacher-card">
+                {% if teacher.photo %}
+                <img src="{{ teacher.photo.url }}" alt="{{ teacher.name }}" class="teacher-photo" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin: 0 auto 20px; display: block;">
+                {% else %}
+                <div style="width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #1d4ed8); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;">{{ teacher.name|slice:":2" }}</div>
+                {% endif %}
+                <div class="teacher-name">{{ teacher.name }}</div>
+                <div class="teacher-position">{{ teacher.position }}</div>
+                <div class="teacher-bio">{{ teacher.bio }}</div>
+            </div>
+            {% empty %}
+            <p>Нет преподавателей. Добавьте в админке!</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="bg-light">
+    <div class="container">
+        <h2 class="section-title">Экспертный совет</h2>
+        <div class="grid-2">
+            <div class="feature">
+                <h3>Старшие эксперты ЕГЭ</h3>
+                <p>Преподаватели английского языка, физики, русского языка ежегодно повышают квалификацию у разработчиков экзаменов и входят в состав предметных комиссий.</p>
+            </div>
+            <div class="feature">
+                <h3>Кандидаты наук</h3>
+                <p>Историю и обществознание ведет кандидат политических наук, доцент кафедры Забайкальского государственного университета.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
